@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Counseling Room 🌱</title>
+<style>
+:root {
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #ccfbf1;
+  --accent: #f59e0b;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --text: #1f2937;
+  --text-light: #64748b;
+  --bg: #f0fdfa;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --shadow: 0 4px 12px rgba(13,148,136,0.08);
+  --shadow-lg: 0 10px 30px rgba(13,148,136,0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 50%, #fef3c7 100%);
+  min-height: 100vh;
+  color: var(--text);
+  padding-bottom: 30px;
+}
+
+/* HEADER */
+.app-header {
+  background: var(--card);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  cursor: pointer;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.avatar {
+  width: 36px; height: 36px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600;
+}
+.logout-btn {
+  background: none;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.logout-btn:hover { background: var(--danger-light); }
+
+/* PAGE SYSTEM */
+.page { display: none; max-width: 900px; margin: 20px auto; padding: 0 16px; }
+.page.active { display: block; animation: fadeIn .4s; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.card h1, .card h2 { color: var(--primary-dark); margin-bottom: 16px; }
+.card h1 { font-size: 1.8rem; }
+.card h2 { font-size: 1.3rem; }
+.subtitle { color: var(--text-light); margin-bottom: 20px; }
+
+/* FORMS */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 12px 0 6px;
+  color: var(--text);
+}
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color .2s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+textarea { resize: vertical; min-height: 100px; }
+.radio-group {
+  display: flex;
+  gap: 20px;
+  margin: 8px 0;
+}
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  cursor: pointer;
+}
+.radio-group input[type="radio"] { width: auto; }
+
+/* BUTTONS */
+.btn {
+  padding: 12px 22px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: 14px;
+}
+.btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-block { width: 100%; }
+.btn-secondary { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
+.btn-secondary:hover { background: var(--primary-light); }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #b91c1c; }
+.btn-accent { background: var(--accent); }
+.btn-accent:hover { background: #d97706; }
+.btn-small { padding: 8px 14px; font-size: 0.85rem; }
+.link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--primary-dark);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+/* HOMEPAGE HERO */
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.hero h1 { color: #fff; font-size: 2rem; margin-bottom: 10px; }
+.hero p { opacity: 0.95; margin-bottom: 24px; }
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-btns .btn {
+  background: #fff;
+  color: var(--primary-dark);
+  margin-top: 0;
+}
+.hero-btns .btn:hover { background: var(--primary-light); }
+
+/* MENU GRID */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.menu-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+}
+.menu-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.menu-card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+.menu-card h3 { color: var(--primary-dark); font-size: 1rem; margin-bottom: 4px; }
+.menu-card p { color: var(--text-light); font-size: 0.85rem; }
+
+/* NOTIFICATION */
+.notif {
+  background: #fef3c7;
+  border-left: 4px solid var(--accent);
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.notif.success { background: var(--primary-light); border-color: var(--primary); }
+.notif.danger { background: var(--danger-light); border-color: var(--danger); }
+
+/* TOPIC CHIPS */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 20px;
+}
+.chip {
+  padding: 8px 16px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all .2s;
+}
+.chip:hover { background: #99f6e4; }
+.chip.selected {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary-dark);
+}
+
+/* ARTICLE CARD */
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.article-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all .2s;
+}
+.article-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.article-card .category {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.article-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 6px; }
+.article-card p { font-size: 0.85rem; color: var(--text-light); }
+
+/* CONSULATION LIST */
+.consult-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.consult-item:hover { border-color: var(--primary); }
+.consult-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-replied { background: var(--primary-light); color: var(--primary-dark); }
+.consult-meta { font-size: 0.8rem; color: var(--text-light); }
+
+/* TIME SLOTS */
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.time-slot {
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all .2s;
+}
+.time-slot:hover { border-color: var(--primary); }
+.time-slot.selected { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+.time-slot.disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* EMERGENCY */
+.emergency-card {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.emergency-card h3 { color: var(--danger); }
+.emergency-card p { margin: 6px 0; }
+
+/* MODAL */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal-bg.show { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h2 { color: var(--primary-dark); margin-bottom: 14px; }
+
+/* CHAT BUBBLE */
+.chat { margin: 12px 0; }
+.bubble {
+  padding: 12px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  max-width: 85%;
+  line-height: 1.5;
+}
+.bubble.user {
+  background: var(--primary-light);
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+.bubble.counselor {
+  background: #f1f5f9;
+  border-bottom-left-radius: 4px;
+}
+.bubble-meta {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* TABLE */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.data-table th, .data-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.data-table th { background: var(--primary-light); color: var(--primary-dark); }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin-top: 40px;
+}
+footer a { color: var(--primary-dark); text-decoration: none; margin: 0 6px; }
+
+/* UTILITIES */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mt-2 { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="app-header" id="appHeader" style="display:none;">
+  <div class="logo" onclick="goHome()">🌱 Counseling Room</div>
+  <div class="user-info">
+    <div class="avatar" id="userAvatar">?</div>
+    <span id="userName">User</span>
+    <button class="logout-btn" onclick="logout()">Keluar</button>
+  </div>
+</header>
+
+<!-- ============ 1. REGISTER ============ -->
+<div class="page active" data-page="register">
+  <div class="card">
+    <h1>Daftar Akun 🌿</h1>
+    <p class="subtitle">Bergabunglah dengan ruang aman untuk bercerita</p>
+    <label>Nama Lengkap</label>
+    <input type="text" id="regName" placeholder="Nama lengkap kamu"/>
+    <label>Email / Username</label>
+    <input type="email" id="regEmail" placeholder="nama@email.com"/>
+    <label>Password</label>
+    <input type="password" id="regPass" placeholder="Minimal 6 karakter"/>
+    <label>Konfirmasi Password</label>
+    <input type="password" id="regPass2" placeholder="Ulangi password"/>
+    <label>Pilih Peran</label>
+    <div class="radio-group">
+      <label><input type="radio" name="role" value="siswa" checked/> Siswa</label>
+      <label><input type="radio" name="role" value="guru"/> Guru BK</label>
+    </div>
+    <button class="btn btn-block" onclick="register()">Daftar</button>
+    <p class="text-center">
+      Sudah punya akun? <span class="link" onclick="showPage('login')">Login di sini</span>
+    </p>
+  </div>
+</div>
+
+<!-- ============ 2. LOGIN ============ -->
+<div class="page" data-page="login">
+  <div class="card">
+    <h1>Masuk ke Akun 🔐</h1>
+    <p class="subtitle">Selamat datang kembali</p>
+    <label>Email / Username</label>
+    <input type="email" id="loginEmail" placeholder="nama@email.com"/>
+    <label>Password</label>
+    <input type="password" id="loginPass" placeholder="Password kamu"/>
+    <button class="btn btn-block" onclick="login()">Login</button>
+    <p class="text-center">
+      <span class="link">Lupa Password?</span>
+    </p>
+    <p class="text-center">
+      Belum punya akun? <span class="link" onclick="showPage('register')">Daftar</span>
+    </p>
+    <div class="notif mt-2" style="font-size:.85rem;">
+      💡 <strong>Demo:</strong> Login sebagai siswa atau guru. Data akan tersimpan di browser Anda.
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. HOMEPAGE ============ -->
+<div class="page" data-page="homepage">
+  <div class="hero">
+    <h1>Tempat Aman untuk Cerita 🌱</h1>
+    <p>Kamu tidak sendiri. Kami di sini untuk mendengarkan.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="showPage('konsultasi')">💬 Mulai Konsultasi</button>
+      <button class="btn btn-accent" onclick="showPage('anonim')">🎭 Curhat Anonim</button>
+      <button class="btn btn-secondary" onclick="showPage('artikel')">📚 Lihat Artikel</button>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="showPage('konsultasi')">
+      <div class="icon">💬</div>
+      <h3>Konsultasi</h3>
+      <p>Ceritakan masalahmu</p>
+    </div>
+    <div class="menu-card" onclick="showPage('booking')">
+      <div class="icon">📅</div>
+      <h3>Jadwal</h3>
+      <p>Booking konseling</p>
+    </div>
+    <div class="menu-card" onclick="showPage('artikel')">
+      <div class="icon">📚</div>
+      <h3>Artikel</h3>
+      <p>Edukasi & tips</p>
+    </div>
+    <div class="menu-card" onclick="showPage('profil')">
+      <div class="icon">👤</div>
+      <h3>Profil</h3>
+      <p>Kelola akun</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4. DASHBOARD SISWA ============ -->
+<div class="page" data-page="dashboard-siswa">
+  <div class="card">
+    <h1>Halo, <span id="greetSiswa">Siswa</span> 👋</h1>
+    <p class="subtitle">Apa yang bisa kami bantu hari ini?</p>
+    <div class="notif success" id="notifSiswa" style="display:none;">
+      📨 <span id="notifText">Pesan Anda telah dibalas</span>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card" onclick="showPage('konsultasi')">
+        <div class="icon">✉️</div><h3>Kirim Konsultasi</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('anonim')">
+        <div class="icon">🎭</div><h3>Curhat Anonim</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('booking')">
+        <div class="icon">📅</div><h3>Booking Jadwal</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('riwayat')">
+        <div class="icon">📋</div><h3>Riwayat</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('artikel')">
+        <div class="icon">📖</div><h3>Artikel Edukasi</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('darurat')">
+        <div class="icon">🆘</div><h3>Kontak Darurat</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 5. KONSULTASI ============ -->
+<div class="page" data-page="konsultasi">
+  <div class="card">
+    <h1>Kirim Konsultasi ✉️</h1>
+    <p class="subtitle">Pilih topik yang paling sesuai dengan ceritamu</p>
+    <label>Topik</label>
+    <div class="chips" id="topicChips">
+      <div class="chip" data-topic="stres">😰 Stres</div>
+      <div class="chip" data-topic="belajar">📖 Belajar</div>
+      <div class="chip" data-topic="bullying">🛑 Bullying</div>
+      <div class="chip" data-topic="keluarga">👨‍👩‍👧 Keluarga</div>
+      <div class="chip" data-topic="pertemanan">👥 Pertemanan</div>
+    </div>
+    <label>Ceritakan masalahmu</label>
+    <textarea id="consultMsg" placeholder="Tulis cerita Anda di sini... Kami di sini untuk mendengarkan."></textarea>
+    <button class="btn btn-block" onclick="submitConsult()">Kirim</button>
+  </div>
+</div>
+
+<!-- ============ 6. RESPON OTOMATIS ============ -->
+<div class="page" data-page="respon-otomatis">
+  <div class="card">
+    <h1>💡 Respon Otomatis Sistem</h1>
+    <div class="notif success">Sistem mendeteksi topik dari cerita Anda: <strong id="detectedTopic">-</strong></div>
+    <h2>📚 Rekomendasi Artikel</h2>
+    <div id="recArticles" class="article-grid"></div>
+    <div class="notif mt-2">
+      💬 <strong>Butuh bantuan lebih?</strong> Pesanmu sudah diteruskan ke Guru BK dan akan dibalas dalam 1x24 jam.
+    </div>
+    <button class="btn btn-block" onclick="showPage('dashboard-siswa')">Kembali ke Dashboard</button>
+  </div>
+</div>
+
+<!-- ============ 7. BALASAN GURU BK ============ -->
+<div class="page" data-page="balasan">
+  <div class="card">
+    <h1>Detail Konsultasi</h1>
+    <div id="balasanContent"></div>
+    <button class="btn btn-secondary" onclick="showPage('riwayat')">← Kembali ke Riwayat</button>
+  </div>
+</div>
+
+<!-- ============ 8. CURHAT ANONIM ============ -->
+<div class="page" data-page="anonim">
+  <div class="card">
+    <h1>🎭 Curhat Anonim</h1>
+    <p class="subtitle">Ceritakan apa saja tanpa perlu menyebutkan nama. Identitasmu aman.</p>
+    <textarea id="anonMsg" placeholder="Tulis tanpa nama..."></textarea>
+    <button class="btn btn-block" onclick="submitAnon()">Kirim</button>
+    <div class="notif mt-2">🔒 Pesanmu akan dibaca oleh Guru BK secara anonim.</div>
+  </div>
+</div>
+
+<!-- ============ 9. BOOKING JADWAL ============ -->
+<div class="page" data-page="booking">
+  <div class="card">
+    <h1>📅 Booking Jadwal Konseling</h1>
+    <p class="subtitle">Pilih tanggal dan waktu yang nyaman untukmu</p>
+    <label>Tanggal</label>
+    <input type="date" id="bookDate"/>
+    <label>Waktu Tersedia</label>
+    <div class="time-slots" id="timeSlots">
+      <div class="time-slot" data-time="08.00">08.00</div>
+      <div class="time-slot" data-time="09.00">09.00</div>
+      <div class="time-slot" data-time="10.00">10.00</div>
+      <div class="time-slot" data-time="11.00">11.00</div>
+      <div class="time-slot" data-time="13.00">13.00</div>
+      <div class="time-slot" data-time="14.00">14.00</div>
+      <div class="time-slot" data-time="15.00">15.00</div>
+    </div>
+    <label>Topik yang ingin dibahas</label>
+    <input type="text" id="bookTopic" placeholder="Contoh: masalah belajar"/>
+    <button class="btn btn-block" onclick="submitBooking()">Booking</button>
+  </div>
+</div>
+
+<!-- ============ 10. RIWAYAT ============ -->
+<div class="page" data-page="riwayat">
+  <div class="card">
+    <h1>📋 Riwayat Konseling</h1>
+    <div id="riwayatList"></div>
+  </div>
+</div>
+
+<!-- ============ 11. ARTIKEL ============ -->
+<div class="page" data-page="artikel">
+  <div class="card">
+    <h1>📚 Artikel Edukasi</h1>
+    <p class="subtitle">Baca dan pelajari topik-topik berikut</p>
+    <div class="chips">
+      <div class="chip selected" data-cat="all" onclick="filterArticle('all', this)">Semua</div>
+      <div class="chip" data-cat="stres" onclick="filterArticle('stres', this)">Stres</div>
+      <div class="chip" data-cat="belajar" onclick="filterArticle('belajar', this)">Belajar</div>
+      <div class="chip" data-cat="bullying" onclick="filterArticle('bullying', this)">Bullying</div>
+      <div class="chip" data-cat="keluarga" onclick="filterArticle('keluarga', this)">Keluarga</div>
+      <div class="chip" data-cat="pertemanan" onclick="filterArticle('pertemanan', this)">Pertemanan</div>
+    </div>
+    <div id="articleList" class="article-grid"></div>
+  </div>
+</div>
+
+<!-- ============ 12. KONTAK DARURAT ============ -->
+<div class="page" data-page="darurat">
+  <div class="card">
+    <h1>🆘 Kontak Darurat</h1>
+    <p class="subtitle">Jika kamu butuh bantuan segera, hubungi kontak berikut</p>
+    <div class="emergency-card">
+      <h3>📞 Guru BK Sekolah</h3>
+      <p><strong>Bu Rina, S.Pd.</strong></p>
+      <p>📱 0812-3456-7890</p>
+      <p>📧 bk@sekolah.sch.id</p>
+      <p>🏫 Ruang BK Lantai 2</p>
+      <button class="btn btn-danger" onclick="alert('Menghubungi: 0812-3456-7890')">Hubungi Sekarang</button>
+    </div>
+    <div class="emergency-card">
+      <h3>🚨 Hotline Kesehatan Mental</h3>
+      <p><strong>Yayasan Pulih:</strong> 021-78842580</p>
+      <p><strong>Into The Light:</strong> intothelightid.org</p>
+      <p><strong>LSM Kota:</strong> 119 (ext 8)</p>
+      <button class="btn btn-danger" onclick="alert('Menghubungi: 119 ext 8')">Panggil Darurat</button>
+    </div>
+    <div class="notif danger">
+      ⚠️ Jika kamu atau temanmu dalam bahaya, segera hubungi orang dewasa terpercaya atau layanan darurat.
+    </div>
+  </div>
+</div>
+
+<!-- ============ 13. DASHBOARD GURU BK ============ -->
+<div class="page" data-page="dashboard-guru">
+  <div class="card">
+    <h1>Dashboard Guru BK 👩‍🏫</h1>
+    <p class="subtitle">Kelola konsultasi dan jadwal siswa</p>
+    <div class="menu-grid">
+      <div class="menu-card" onclick="showPage('guru-konsultasi')">
+        <div class="icon">📨</div><h3>Konsultasi Masuk</h3>
+        <p id="pendingCount">0 menunggu</p>
+      </div>
+      <div class="menu-card" onclick="showPage('guru-jadwal')">
+        <div class="icon">📅</div><h3>Jadwal Konseling</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('guru-data')">
+        <div class="icon">👥</div><h3>Data Siswa</h3>
+      </div>
+      <div class="menu-card" onclick="showPage('guru-anonim')">
+        <div class="icon">🎭</div><h3>Curhat Anonim</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GURU: LIST KONSULTASI -->
+<div class="page" data-page="guru-konsultasi">
+  <div class="card">
+    <h1>📨 Konsultasi Masuk</h1>
+    <div id="guruConsultList"></div>
+  </div>
+</div>
+
+<!-- GURU: DETAIL & BALAS -->
+<div class="page" data-page="guru-balas">
+  <div class="card">
+    <h1>Balas Konsultasi</h1>
+    <div id="guruBalasContent"></div>
+  </div>
+</div>
+
+<!-- GURU: JADWAL -->
+<div class="page" data-page="guru-jadwal">
+  <div class="card">
+    <h1>📅 Jadwal Konseling</h1>
+    <div id="guruJadwal"></div>
+  </div>
+</div>
+
+<!-- GURU: DATA SISWA -->
+<div class="page" data-page="guru-data">
+  <div class="card">
+    <h1>👥 Data Siswa Terdaftar</h1>
+    <table class="data-table" id="dataSiswaTable">
+      <thead><tr><th>Nama</th><th>Email</th><th>Terdaftar</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- GURU: ANONIM -->
+<div class="page" data-page="guru-anonim">
+  <div class="card">
+    <h1>🎭 Pesan Curhat Anonim</h1>
+    <div id="guruAnonList"></div>
+  </div>
+</div>
+
+<!-- ============ PROFIL ============ -->
+<div class="page" data-page="profil">
+  <div class="card">
+    <h1>👤 Profil Saya</h1>
+    <div id="profileInfo"></div>
+    <button class="btn btn-danger" onclick="logout()">Keluar dari Akun</button>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  © 2026 Digital Counseling Room |
+  <a href="#">Privasi</a> |
+  <a href="#">Kontak</a>
+</footer>
+
+<script>
+/* ============ STATE ============ */
+let currentUser = null;
+let selectedTopic = null;
+let selectedTime = null;
+
+/* ============ INIT DATA ============ */
+function initData() {
+  if (!localStorage.getItem('users')) {
+    const demoUsers = [
+      {id: 1, nama: 'Siswa Demo', email: 'siswa@demo.com', password: '123456', role: 'siswa'},
+      {id: 2, nama: 'Bu Rina, S.Pd.', email: 'guru@demo.com', password: '123456', role: 'guru'}
+    ];
+    localStorage.setItem('users', JSON.stringify(demoUsers));
+  }
+  if (!localStorage.getItem('konsultasi')) {
+    // Demo data
+    const demo = [
+      {id: 1, userId: 1, userName: 'Siswa Demo', topik: 'stres', pesan: 'Saya merasa sangat stres karena ujian minggu depan dan sulit tidur.', status: 'menunggu', balasan: '', timestamp: Date.now() - 86400000},
+      {id: 2, userId: 1, userName: 'Siswa Demo', topik: 'pertemanan', pesan: 'Ada teman yang menyebarkan rumor tentang saya.', status: 'sudah_dibalas', balasan: 'Terima kasih sudah bercerita. Saya mengerti perasaanmu. Mari kita diskusikan lebih lanjut di ruang BK besok jam 10.00 ya.', timestamp: Date.now() - 172800000}
+    ];
+    localStorage.setItem('konsultasi', JSON.stringify(demo));
+  }
+  if (!localStorage.getItem('anonim')) localStorage.setItem('anonim', '[]');
+  if (!localStorage.getItem('booking')) localStorage.setItem('booking', '[]');
+}
+
+/* ============ ARTIKEL DB ============ */
+const articles = [
+  {cat: 'stres', title: '5 Cara Mengatasi Stres Saat Ujian', desc: 'Teknik sederhana untuk tetap tenang.'},
+  {cat: 'stres', title: 'Teknik Relaksasi 4-7-8', desc: 'Atasi insomnia dengan pernapasan.'},
+  {cat: 'stres', title: 'Manajemen Waktu ala Pelajar', desc: 'Produktif tanpa burnout.'},
+  {cat: 'belajar', title: 'Teknik Pomodoro untuk Fokus', desc: 'Belajar 25 menit, istirahat 5 menit.'},
+  {cat: 'belajar', title: 'Mind Map untuk Hafalan', desc: 'Cara efektif mengingat materi.'},
+  {cat: 'bullying', title: 'Menghadapi Bullying di Sekolah', desc: 'Langkah konkret jika kamu jadi korban.'},
+  {cat: 'bullying', title: 'Cyberbullying: Lindungi Dirimu', desc: 'Tips aman bermedia sosial.'},
+  {cat: 'keluarga', title: 'Komunikasi Efektif dengan Orang Tua', desc: 'Mengurangi konflik di rumah.'},
+  {cat: 'keluarga', title: 'Saat Rumah Terasa Berat', desc: 'Mencari dukungan di luar keluarga.'},
+  {cat: 'pertemanan', title: 'Membangun Pertemanan Sehat', desc: 'Ciri-ciri teman yang suportif.'},
+  {cat: 'pertemanan', title: 'Berani Bilang "Tidak"', desc: 'Latih asertivitas tanpa rasa bersalah.'}
+];
+
+const autoResponse = {
+  stres: {
+    articles: ['5 Cara Mengatasi Stres Saat Ujian', 'Teknik Relaksasi 4-7-8', 'Manajemen Waktu ala Pelajar']
+  },
+  belajar: {
+    articles: ['Teknik Pomodoro untuk Fokus', 'Mind Map untuk Hafalan']
+  },
+  bullying: {
+    articles: ['Menghadapi Bullying di Sekolah', 'Cyberbullying: Lindungi Dirimu']
+  },
+  keluarga: {
+    articles: ['Komunikasi Efektif dengan Orang Tua', 'Saat Rumah Terasa Berat']
+  },
+  pertemanan: {
+    articles: ['Membangun Pertemanan Sehat', 'Berani Bilang "Tidak"']
+  }
+};
+
+/* ============ NAVIGATION ============ */
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.querySelector(`[data-page="${page}"]`);
+  if (target) target.classList.add('active');
+  window.scrollTo(0, 0);
+  
+  // Render data saat page dibuka
+  if (page === 'artikel') renderArticles('all');
+  if (page === 'riwayat') renderRiwayat();
+  if (page === 'dashboard-siswa') renderDashSiswa();
+  if (page === 'dashboard-guru') renderDashGuru();
+  if (page === 'guru-konsultasi') renderGuruConsult();
+  if (page === 'guru-jadwal') renderGuruJadwal();
+  if (page === 'guru-data') renderDataSiswa();
+  if (page === 'guru-anonim') renderGuruAnon();
+  if (page === 'profil') renderProfil();
+}
+
+function goHome() {
+  if (!currentUser) { showPage('register'); return; }
+  if (currentUser.role === 'siswa') showPage('dashboard-siswa');
+  else showPage('dashboard-guru');
+}
+
+/* ============ AUTH ============ */
+function register() {
+  const nama = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  const role = document.querySelector('input[name="role"]:checked').value;
+  
+  if (!nama || !email || !pass) { alert('Lengkapi semua field!'); return; }
+  if (pass.length < 6) { alert('Password minimal 6 karakter!'); return; }
+  if (pass !== pass2) { alert('Konfirmasi password tidak cocok!'); return; }
+  
+  const users = JSON.parse(localStorage.getItem('users'));
+  if (users.find(u => u.email === email)) { alert('Email sudah terdaftar!'); return; }
+  
+  const newUser = {id: Date.now(), nama, email, password: pass, role};
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+  
+  alert('✅ Pendaftaran berhasil! Silakan login.');
+  showPage('login');
+}
+
+function login() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  
+  const users = JSON.parse(localStorage.getItem('users'));
+  const user = users.find(u => u.email === email && u.password === pass);
+  
+  if (!user) { alert('❌ Email atau password salah!'); return; }
+  
+  currentUser = user;
+  localStorage.setItem('currentUser', JSON.stringify(user));
+  enterApp();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('currentUser');
+  document.getElementById('appHeader').style.display = 'none';
+  showPage('register');
+}
+
+function enterApp() {
+  document.getElementById('appHeader').style.display = 'flex';
+  document.getElementById('userName').textContent = currentUser.nama;
+  document.getElementById('userAvatar').textContent = currentUser.nama.charAt(0).toUpperCase();
+  
+  if (currentUser.role === 'siswa') showPage('dashboard-siswa');
+  else showPage('dashboard-guru');
+}
+
+/* ============ DASHBOARD SISWA ============ */
+function renderDashSiswa() {
+  document.getElementById('greetSiswa').textContent = currentUser.nama.split(' ')[0];
+  
+  // Cek notifikasi
+  const konsultasi = JSON.parse(localStorage.getItem('konsultasi'));
+  const unread = konsultasi.find(k => k.userId === currentUser.id && k.status === 'sudah_dibalas');
+  if (unread) {
+    document.getElementById('notifSiswa').style.display = 'flex';
+  }
+}
+
+/* ============ KONSULTASI ============ */
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('chip') && e.target.closest('#topicChips')) {
+    document.querySelectorAll('#topicChips .chip').forEach(c => c.classList.remove('selected'));
+    e.target.classList.add('selected');
+    selectedTopic = e.target.dataset.topic;
+  }
+  if (e.target.classList.contains('time-slot') && !e.target.classList.contains('disabled')) {
+    document.querySelectorAll('.time-slot').forEach(c => c.classList.remove('selected'));
+    e.target.classList.add('selected');
+    selectedTime = e.target.dataset.time;
+  }
+});
+
+function submitConsult() {
+  const msg = document.getElementById('consultMsg').value.trim();
+  if (!selectedTopic) { alert('Pilih topik dulu ya!'); return; }
+  if (!msg) { alert('Ceritakan dulu masalahmu!'); return; }
+  
+  const konsultasi = JSON.parse(localStorage.getItem('konsultasi'));
+  const newK = {
+    id: Date.now(),
+    userId: currentUser.id,
+    userName: currentUser.nama,
+    topik: selectedTopic,
+    pesan: msg,
+    status: 'menunggu',
+    balasan: '',
+    timestamp: Date.now()
+  };
+  konsultasi.push(newK);
+  localStorage.setItem('konsultasi', JSON.stringify(konsultasi));
+  
+  document.getElementById('consultMsg').value = '';
+  document.querySelectorAll('#topicChips .chip').forEach(c => c.classList.remove('selected'));
+  selectedTopic = null;
+  
+  // Tampilkan respon otomatis
+  showAutoResponse(newK.topik);
+}
+
+function showAutoResponse(topic) {
+  document.getElementById('detectedTopic').textContent = topic.toUpperCase();
+  const rec = autoResponse[topic] || {articles: []};
+  const container = document.getElementById('recArticles');
+  container.innerHTML = rec.articles.map(a => {
+    const art = articles.find(x => x.title === a) || {desc: ''};
+    return `<div class="article-card" onclick="alert('Membuka artikel: ${a}')">
+      <span class="category">${topic}</span>
+      <h3>${a}</h3>
+      <p>${art.desc || ''}</p>
+    </div>`;
+  }).join('');
+  showPage('respon-otomatis');
+}
+
+/* ============ CURHAT ANONIM ============ */
+function submitAnon() {
+  const msg = document.getElementById('anonMsg').value.trim();
+  if (!msg) { alert('Tulis pesan dulu ya!'); return; }
+  
+  const anonim = JSON.parse(localStorage.getItem('anonim'));
+  anonim.push({id: Date.now(), pesan: msg, timestamp: Date.now()});
+  localStorage.setItem('anonim', JSON.stringify(anonim));
+  
+  document.getElementById('anonMsg').value = '';
+  alert('✅ Pesan anonimmu sudah terkirim. Terima kasih sudah berbagi 🌱');
+}
+
+/* ============ BOOKING ============ */
+function submitBooking() {
+  const date = document.getElementById('bookDate').value;
+  const topic = document.getElementById('bookTopic').value.trim();
+  
+  if (!date) { alert('Pilih tanggal dulu!'); return; }
+  if (!selectedTime) { alert('Pilih waktu dulu!'); return; }
+  
+  const bookings = JSON.parse(localStorage.getItem('booking'));
+  bookings.push({
+    id: Date.now(),
+    userId: currentUser.id,
+    userName: currentUser.nama,
+    tanggal: date,
+    waktu: selectedTime,
+    topik: topic || 'Umum',
+    status: 'terkonfirmasi',
+    timestamp: Date.now()
+  });
+  localStorage.setItem('booking', JSON.stringify(bookings));
+  
+  document.getElementById('bookDate').value = '';
+  document.getElementById('bookTopic').value = '';
+  document.querySelectorAll('.time-slot').forEach(c => c.classList.remove('selected'));
+  selectedTime = null;
+  
+  alert(`✅ Booking berhasil!\n📅 ${date} pukul ${selectedTime}\n\nGuru BK akan menghubungi untuk konfirmasi.`);
+}
+
+/* ============ RIWAYAT ============ */
+function renderRiwayat() {
+  const konsultasi = JSON.parse(localStorage.getItem('konsultasi'));
+  const mine = konsultasi.filter(k => k.userId === currentUser.id).sort((a,b) => b.timestamp - a.timestamp);
+  
+  const container = document.getElementById('riwayatList');
+  if (mine.length === 0) {
+    container.innerHTML = '<p class="text-center" style="color:var(--text-light); padding: 30px;">Belum ada konsultasi. Yuk mulai cerita! 🌱</p>';
+    return;
+  }
+  
+  container.innerHTML = mine.map(k => {
+    const date = new Date(k.timestamp).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+    const status = k.status === 'sudah_dibalas' 
+      ? '<span class="status-badge status-replied">Sudah Dibalas</span>'
+      : '<span class="status-badge status-pending">Menunggu</span>';
+    return `<div class="consult-item" onclick="viewBalasan(${k.id})">
+      <div class="consult-header">
+        <strong>${k.topik.toUpperCase()}</strong>
+        ${status}
+      </div>
+      <p style="margin: 6px 0; color: var(--text-light);">${k.pesan.substring(0, 100)}${k.pesan.length > 100 ? '...' : ''}</p>
+      <div class="consult-meta">📅 ${date}</div>
+    </div>`;
+  }).join('');
+}
+
+function viewBalasan(id) {
+  const k = JSON.parse(localStorage.getItem('konsultasi')).find(x => x.id === id);
+  const date = new Date(k.timestamp).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  
+  let html = `
+    <div class="chat">
+      <div class="bubble user">
+        <div><strong>Topik: ${k.topik.toUpperCase()}</strong></div>
+        <div>${k.pesan}</div>
+        <div class="bubble-meta">Kamu · ${date}</div>
+      </div>`;
+  if (k.balasan) {
+    html += `<div class="bubble counselor">
+      <div>${k.balasan}</div>
+      <div class="bubble-meta">Guru BK</div>
+    </div>`;
+  } else {
+    html += `<div class="notif"><p>⏳ Menunggu balasan dari Guru BK...</p></div>`;
+  }
+  html += `</div>`;
+  
+  document.getElementById('balasanContent').innerHTML = html;
+  showPage('balasan');
+}
+
+/* ============ ARTIKEL ============ */
+function renderArticles(cat) {
+  const filtered = cat === 'all' ? articles : articles.filter(a => a.cat === cat);
+  document.getElementById('articleList').innerHTML = filtered.map(a => `
+    <div class="article-card" onclick="alert('Membuka: ${a.title}')">
+      <span class="category">${a.cat}</span>
+      <h3>${a.title}</h3>
+      <p>${a.desc}</p>
+    </div>
+  `).join('');
+}
+
+function filterArticle(cat, el) {
+  document.querySelectorAll('[data-page="artikel"] .chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  renderArticles(cat);
+}
+
+/* ============ PROFIL ============ */
+function renderProfil() {
+  document.getElementById('profileInfo').innerHTML = `
+    <div style="padding: 16px; background: var(--primary-light); border-radius: 12px;">
+      <p><strong>👤 Nama:</strong> ${currentUser.nama}</p>
+      <p><strong>📧 Email:</strong> ${currentUser.email}</p>
+      <p><strong>🎭 Peran:</strong> ${currentUser.role === 'siswa' ? 'Siswa' : 'Guru BK'}</p>
+    </div>
+  `;
+}
+
+/* ============ DASHBOARD GURU ============ */
+function renderDashGuru() {
+  const konsultasi = JSON.parse(localStorage.getItem('konsultasi'));
+  const pending = konsultasi.filter(k => k.status === 'menunggu').length;
+  document.getElementById('pendingCount').textContent = pending + ' menunggu';
+}
+
+function renderGuruConsult() {
+  const konsultasi = JSON.parse(localStorage.getItem('konsultasi')).sort((a,b) => b.timestamp - a.timestamp);
+  const container = document.getElementById('guruConsultList');
+  
+  if (konsultasi.length === 0) {
+    container.innerHTML = '<p class="text-center" style="padding: 30px;">Belum ada konsultasi masuk.</p>';
+    return;
+  }
+  
+  container.innerHTML = konsultasi.map(k => {
+    const date = new Date(k.timestamp).toLocaleDateString('id-ID', {day:'numeric', month:'short'});
+    const status = k.status === 'sudah_dibalas'
+      ? '<span class="status-badge status-replied">Dibalas</span>'
+      : '<span class="status-badge status-pending">Baru</span>';
+    return `<div class="consult-item" onclick="guruBalas(${k.id})">
+      <div class="consult-header">
+        <strong>${k.userName}</strong>
+        ${status}
+      </div>
+      <p style="color: var(--text-light); margin: 4px 0;">Topik: ${k.topik}</p>
+      <p style="margin: 4px 0;">${k.pesan.substring(0, 80)}...</p>
+      <div class="consult-meta">📅 ${date}</div>
+    </div>`;
+  }).join('');
+}
+
+function guruBalas(id) {
+  const k = JSON.parse(localStorage.getItem('konsultasi')).find(x => x.id === id);
+  const date = new Date(k.timestamp).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  
+  let html = `
+    <div class="chat">
+      <div class="bubble user">
+        <div><strong>${k.userName}</strong> · <em>${k.topik}</em></div>
+        <div>${k.pesan}</div>
+        <div class="bubble-meta">${date}</div>
+      </div>`;
+  if (k.balasan) {
+    html += `<div class="bubble counselor">
+      <div><strong>Balasan Anda:</strong></div>
+      <div>${k.balasan}</div>
+    </div>`;
+  }
+  html += `</div>`;
+  
+  if (k.status === 'menunggu') {
+    html += `
+      <label>Balasan untuk siswa</label>
+      <textarea id="guruReply" placeholder="Tulis balasan suportif..."></textarea>
+      <button class="btn btn-block" onclick="sendReply(${k.id})">Kirim Balasan</button>
+    `;
+  } else {
+    html += `<div class="notif success">✅ Konsultasi ini sudah dibalas.</div>`;
+  }
+  
+  html += `<button class="btn btn-secondary btn-small" onclick="showPage('guru-konsultasi')">← Kembali</button>`;
+  document.getElementById('guruBalasContent').innerHTML = html;
+  showPage('guru-balas');
+}
+
+function sendReply(id) {
+  const reply = document.getElementById('guruReply').value.trim();
+  if (!reply) { alert('Tulis balasan dulu!'); return; }
+  
+  const konsultasi = JSON.parse(localStorage.getItem('konsultasi'));
+  const idx = konsultasi.findIndex(k => k.id === id);
+  konsultasi[idx].status = 'sudah_dibalas';
+  konsultasi[idx].balasan = reply;
+  localStorage.setItem('konsultasi', JSON.stringify(konsultasi));
+  
+  alert('✅ Balasan terkirim!');
+  guruBalas(id);
+}
+
+function renderGuruJadwal() {
+  const bookings = JSON.parse(localStorage.getItem('booking')).sort((a,b) => b.timestamp - a.timestamp);
+  const container = document.getElementById('guruJadwal');
+  
+  if (bookings.length === 0) {
+    container.innerHTML = '<p class="text-center" style="padding: 30px;">Belum ada booking jadwal.</p>';
+    return;
+  }
+  
+  container.innerHTML = bookings.map(b => `
+    <div class="consult-item">
+      <div class="consult-header">
+        <strong>📅 ${new Date(b.tanggal).toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long'})}</strong>
+        <span class="status-badge status-replied">${b.waktu}</span>
+      </div>
+      <p><strong>👤 ${b.userName}</strong></p>
+      <p style="color: var(--text-light);">Topik: ${b.topik}</p>
+    </div>
+  `).join('');
+}
+
+function renderDataSiswa() {
+  const users = JSON.parse(localStorage.getItem('users')).filter(u => u.role === 'siswa');
+  const tbody = document.querySelector('#dataSiswaTable tbody');
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td>${u.nama}</td>
+      <td>${u.email}</td>
+      <td>Aktif</td>
+    </tr>
+  `).join('');
+}
+
+function renderGuruAnon() {
+  const anonim = JSON.parse(localStorage.getItem('anonim')).sort((a,b) => b.timestamp - a.timestamp);
+  const container = document.getElementById('guruAnonList');
+  
+  if (anonim.length === 0) {
+    container.innerHTML = '<p class="text-center" style="padding: 30px;">Belum ada curhat anonim.</p>';
+    return;
+  }
+  
+  container.innerHTML = anonim.map(a => {
+    const date = new Date(a.timestamp).toLocaleDateString('id-ID', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+    return `<div class="consult-item">
+      <div class="consult-meta">🎭 Anonim · ${date}</div>
+      <p style="margin-top: 6px;">${a.pesan}</p>
+    </div>`;
+  }).join('');
+}
+
+/* ============ STARTUP ============ */
+initData();
+const savedUser = localStorage.getItem('currentUser');
+if (savedUser) {
+  currentUser = JSON.parse(savedUser);
+  enterApp();
+} else {
+  showPage('register');
+}
+</script>
+
+</body>
+</html>
